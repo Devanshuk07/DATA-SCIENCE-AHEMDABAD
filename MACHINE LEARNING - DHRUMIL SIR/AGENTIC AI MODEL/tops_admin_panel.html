@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPS Technologies | Admin Dashboard</title>
+<style>
+:root{--ink:#20243a;--muted:#73788d;--line:#e8eaf1;--bg:#f6f7fb;--purple:#6254d9;--purple2:#5143c4;--green:#16845b;--red:#c34252}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.layout{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:#22213b;color:#fff;padding:28px 18px}
+.brand{font-size:19px;font-weight:750;padding:4px 12px 32px}.brand span{display:block;color:#aaa7d8;font-size:11px;font-weight:500;margin-top:5px;letter-spacing:1.5px}
+.nav-label{font-size:10px;color:#9998b7;letter-spacing:1.5px;padding:0 12px 12px}.nav{display:flex;flex-direction:column;gap:7px}
+.nav button{border:0;background:transparent;color:#d7d6e8;text-align:left;padding:13px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+.nav button:hover,.nav button.active{background:#39365e;color:#fff}.nav button.active{box-shadow:inset 3px 0 #a79fff}
+.main{padding:30px 38px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.topbar h1{font-size:26px;margin:6px 0 0}.admin-chip{background:#eeecff;color:#5143c4;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:650}
+.panel{display:none}.panel.active{display:block}.intro{margin-bottom:22px}.intro h2{font-size:19px;margin:0 0 6px}.intro p{color:var(--muted);font-size:13px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 18px rgba(35,39,70,.035)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.toolbar h3{font-size:15px;margin:0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #eff0f5;font-size:12px}th{color:#85899b;font-weight:650;background:#fafaff}td{color:#41465d}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:650;background:#fff4df;color:#9b6a12}.status.paid{background:#e5f7ef;color:var(--green)}
+.primary{border:0;background:var(--purple);color:white;padding:11px 16px;border-radius:9px;font-size:13px;font-weight:650;cursor:pointer}.primary:hover{background:var(--purple2)}.primary:disabled{opacity:.6}
+.secondary{border:1px solid var(--line);background:#fff;color:#555b70;padding:10px 14px;border-radius:9px;font-size:12px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:650;color:#555a70}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe2eb;border-radius:9px;padding:11px 12px;font:13px inherit;color:var(--ink);background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8b80ed;box-shadow:0 0 0 3px #eeecff}.field textarea{min-height:76px;resize:vertical}
+.form-section{font-size:12px;font-weight:750;color:#5143c4;letter-spacing:.5px;margin:22px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.form-actions{display:flex;align-items:center;gap:12px;margin-top:22px}.message{font-size:12px;color:var(--muted)}.message.error{color:var(--red)}.message.success{color:var(--green)}
+.notice{background:#f3f2ff;border:1px solid #e4e1ff;color:#5b55a1;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5;margin-bottom:18px}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{padding:15px}.brand{padding:4px 8px 15px}.nav{flex-direction:row;overflow:auto}.nav-label{display:none}.nav button{white-space:nowrap;padding:10px}.main{padding:22px 16px}.topbar h1{font-size:22px}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{align-items:flex-start}.admin-chip{display:none}.card{padding:16px}}
+</style></head>
+<body><div class="layout">
+<aside class="sidebar"><div class="brand">TOPS TECHNOLOGIES<span>ADMIN CONSOLE</span></div><div class="nav-label">MANAGEMENT</div>
+<nav class="nav"><button class="active" data-panel="students">Student Registrations</button><button data-panel="purchases">Course Purchases</button><button data-panel="courses">Add New Course</button></nav></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">TOPS Technologies / Administration</div><h1 id="pageTitle">Student Registrations</h1></div><div class="admin-chip">ADMIN PANEL</div></header>
+<section class="panel active" id="students"><div class="intro"><h2>Student registrations</h2><p>View student details saved in the database.</p></div><div class="card">
+<div class="toolbar"><h3>Registered students</h3><button class="secondary" onclick="loadStudents()">Refresh</button></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Full name</th><th>Education</th><th>Year</th><th>City</th><th>Contact number</th></tr></thead><tbody id="studentsBody"><tr><td colspan="6" class="empty">Student list will appear here.</td></tr></tbody></table></div><p class="message" id="studentsMessage">Backend endpoint to add: GET /api/admin/students</p></div></section>
+<section class="panel" id="purchases"><div class="intro"><h2>Course purchases</h2><p>Review course payment records and their current status.</p></div><div class="card">
+<div class="toolbar"><h3>Payments</h3><button class="secondary" onclick="loadPurchases()">Refresh</button></div>
+<div class="table-wrap"><table><thead><tr><th>Payment ID</th><th>Student ID</th><th>Course</th><th>Amount (₹)</th><th>Status</th><th>Payment date</th></tr></thead><tbody id="purchasesBody"><tr><td colspan="6" class="empty">Payment records will appear here.</td></tr></tbody></table></div><p class="message" id="purchasesMessage">Backend endpoint to add: GET /api/admin/payments</p></div></section>
+<section class="panel" id="courses"><div class="intro"><h2>Add a new course</h2><p>Enter course details; the ID is generated automatically when saved.</p></div>
+<div class="notice">This form submits to your existing POST /api/courses endpoint and saves the course in the MySQL <strong>courses</strong> table.</div>
+<form class="card" id="courseForm"><div class="form-grid">
+<div class="field full"><label for="courseName">Course name</label><input id="courseName" required maxlength="255" placeholder="e.g. Python Full Stack"></div>
+<div class="field"><label for="category">Course category</label><select id="category" required><option value="">Select category</option><option value="technical">Technical</option><option value="non-technical">Non-technical</option></select></div>
+<div class="field"><label for="duration">Course duration</label><input id="duration" required placeholder="e.g. 6 Months"></div>
+<div class="field"><label for="fees">Course fees (₹)</label><input id="fees" type="number" min="1" step="1" required placeholder="e.g. 25000"></div>
+<div class="field"><label for="mode">Timing mode</label><input id="mode" required placeholder="e.g. Regular Full-Time"></div></div>
+<div class="form-section">COURSE SCHEDULE</div><div class="form-grid">
+<div class="field"><label for="weekday">Monday to Friday</label><textarea id="weekday" required placeholder="e.g. 9:00 AM – 3:00 PM"></textarea></div>
+<div class="field"><label for="weekend">Saturday and Sunday</label><textarea id="weekend" required placeholder="e.g. Closed"></textarea></div></div>
+<div class="form-actions"><button class="primary" type="submit" id="saveCourseBtn">Save course</button><button class="secondary" type="reset">Clear form</button><span class="message" id="courseMessage" aria-live="polite"></span></div></form></section>
+</main></div>
+<script>
+const API_BASE="http://127.0.0.1:8000";
+document.querySelectorAll(".nav button").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===button));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===button.dataset.panel));
+ document.getElementById("pageTitle").textContent={students:"Student Registrations",purchases:"Course Purchases",courses:"Add New Course"}[button.dataset.panel];
+ if(button.dataset.panel==="students")loadStudents();if(button.dataset.panel==="purchases")loadPurchases();
+}));
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadStudents(){const body=document.getElementById("studentsBody"),msg=document.getElementById("studentsMessage");try{
+ const r=await fetch(`${API_BASE}/api/admin/students`);if(!r.ok)throw Error(`API returned ${r.status}`);const d=await r.json(),rows=Array.isArray(d)?d:(d.students||[]);
+ body.innerHTML=rows.length?rows.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.user_full_name)}</td><td>${esc(s.education)}</td><td>${esc(s.education_year)}</td><td>${esc(s.city)}</td><td>${esc(s.contact_number)}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No registrations found.</td></tr>';msg.textContent=`${rows.length} student record(s) loaded.`;msg.className="message success";
+ }catch(e){msg.textContent=`Could not load students: ${e.message}. The backend list endpoint still needs to be added.`;msg.className="message error";}}
+async function loadPurchases(){const body=document.getElementById("purchasesBody"),msg=document.getElementById("purchasesMessage");try{
+ const r=await fetch(`${API_BASE}/api/admin/payments`);if(!r.ok)throw Error(`API returned ${r.status}`);const d=await r.json(),rows=Array.isArray(d)?d:(d.payments||[]);
+ body.innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.student_id)}</td><td>${esc(p.course_name)}</td><td>${esc(p.amount)}</td><td><span class="status ${String(p.payment_status).toLowerCase()==="paid"?"paid":""}">${esc(p.payment_status)}</span></td><td>${esc(p.payment_date||"—")}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">No payment records found.</td></tr>';msg.textContent=`${rows.length} payment record(s) loaded.`;msg.className="message success";
+ }catch(e){msg.textContent=`Could not load payments: ${e.message}. The backend list endpoint still needs to be added.`;msg.className="message error";}}
+document.getElementById("courseForm").addEventListener("submit",async e=>{e.preventDefault();const btn=document.getElementById("saveCourseBtn"),msg=document.getElementById("courseMessage");
+const payload={name:document.getElementById("courseName").value.trim(),category:document.getElementById("category").value,duration:document.getElementById("duration").value.trim(),fees:Number(document.getElementById("fees").value),timing:{mode:document.getElementById("mode").value.trim(),schedule:{monday_to_friday:document.getElementById("weekday").value.trim(),saturday_sunday:document.getElementById("weekend").value.trim()}}};
+btn.disabled=true;btn.textContent="Saving...";msg.textContent="";msg.className="message";try{const r=await fetch(`${API_BASE}/api/courses`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw Error(d.detail||`API returned ${r.status}`);msg.textContent=`Course saved successfully! New course ID: ${d.id}`;msg.className="message success";e.target.reset();}catch(err){msg.textContent=`Could not save course: ${err.message}`;msg.className="message error";}finally{btn.disabled=false;btn.textContent="Save course";}});
+</script></body></html>

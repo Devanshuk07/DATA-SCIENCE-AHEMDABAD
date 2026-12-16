@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+nest-asyncio
+langchain
+langchain-core
+langchain-google-genai
+google-cloud-aiplatform
+mysql-connector-python
+requests
+stripe
+pydantic
